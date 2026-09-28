@@ -3,8 +3,72 @@ import {createRoot} from "react-dom/client";
 import {ArrowUpRight, Mail, Menu, X, Terminal, Database, Layers, Code2, Server} from "lucide-react";
 import "./styles.css";
 
-const projects = [['CodexHotel Management System', 'systems/codex-hotel', 'Full hotel management system: role-based access for Admin, Receptionist and Guest, festive-period pricing via a dedicated PricingService, and a scheduler that auto-completes expired reservations.', ['Spring Boot', 'React', 'MongoDB', '@Scheduled'], 'https://codex-hotel.vercel.app'], ['FoodDash API', 'apis/food-dash', 'Food ordering & delivery API in Go. WebSocket-based live order tracking, goroutines and channels for concurrent request handling, JWT auth throughout.', ['Golang', 'Gin', 'GORM', 'WebSockets'], 'https://food-dash-app.vercel.app'], ['Topstar Schools', 'systems/topstar-schools', 'Full-stack school management platform — student registration & auth, complaint/report submission, and an interactive dashboard UI.', ['React', 'REST API', 'Auth'], 'https://topstar-schools.vercel.app'], ['Campus Haven', 'systems/campus-haven', 'Student lifestyle platform with a resource hub and interactive dashboard. Built the reusable component layer used across the app during my internship at Enoverlab.', ['React', 'Tailwind CSS'], 'https://campus-haven-app.vercel.app'], ['Budget Management API', 'apis/budget-mgmt', 'Spring Boot + Spring Security API for budgets, expenses and categories, built idempotent by design with layered Controller / Service / Repository architecture.', ['Spring Boot', 'Spring Security'], null], ['Expense Tracker API', 'apis/expense-tracker', 'Flask API with JWT auth, full CRUD for expenses, category-based filtering and reporting — documented and tested end to end in Postman.', ['Flask', 'JWT', 'Postman'], null], ['Student Management System API', 'apis/student-mgmt', 'Async FastAPI backend for students, courses and enrollments, with request validation handled through Pydantic schemas.', ['FastAPI', 'Pydantic', 'async'], null]];
+const projects = [
+  [
+    'CodexHotel Management System',
+    'systems/codex-hotel',
+    'Full hotel management system: role-based access for Admin, Receptionist and Guest, festive-period pricing via a dedicated PricingService, and a scheduler that auto-completes expired reservations.',
+    ['Spring Boot', 'React', 'MongoDB', '@Scheduled'],
+    'https://codex-hotel.vercel.app'
+  ],
 
+  [
+    'FoodDash API',
+    'apis/food-dash',
+    'Food ordering & delivery API in Go. WebSocket-based live order tracking, goroutines and channels for concurrent request handling, JWT auth throughout.',
+    ['Golang', 'Gin', 'GORM', 'WebSockets'],
+    'https://food-dash-app.vercel.app'
+  ],
+
+    [
+    'Shop-Go E-Commerce Platform',
+    'systems/shop-go',
+    'Responsive e-commerce platform with product browsing, category filtering, search, product details, persistent shopping cart, authentication interfaces, and external REST API integration.',
+    ['React', 'Fake Store API', 'REST API'],
+    'https://shop-go-app.vercel.app'
+  ],
+
+  [
+    'Topstar Schools',
+    'systems/topstar-schools',
+    'Full-stack school management platform — student registration & auth, complaint/report submission, and an interactive dashboard UI.',
+    ['React', 'REST API', 'Auth'],
+    'https://topstar-schools.vercel.app'
+  ],
+
+  [
+    'Campus Haven',
+    'systems/campus-haven',
+    'Student lifestyle platform with a resource hub and interactive dashboard. Built the reusable component layer used across the app during my internship at Enoverlab.',
+    ['React', 'Tailwind CSS'],
+    'https://campus-haven-app.vercel.app'
+  ],
+
+  [
+    'Budget Management API',
+    'apis/budget-mgmt',
+    'Spring Boot + Spring Security API for budgets, expenses and categories, built idempotent by design with layered Controller / Service / Repository architecture.',
+    ['Spring Boot', 'Spring Security'],
+    null
+  ],
+
+  [
+    'Expense Tracker API',
+    'apis/expense-tracker',
+    'Flask API with JWT auth, full CRUD for expenses, category-based filtering and reporting — documented and tested end to end in Postman.',
+    ['Flask', 'JWT', 'Postman'],
+    null
+  ],
+
+  [
+    'Student Management System API',
+    'apis/student-mgmt',
+    'Async FastAPI backend for students, courses and enrollments, with request validation handled through Pydantic schemas.',
+    ['FastAPI', 'Pydantic', 'async'],
+    null
+  ],
+
+];
 const nav = [
   ["profile","profile.json"],["index","index/"],["about","about.md"],["projects","projects/"],["contact","contact.sh"]
 ];
