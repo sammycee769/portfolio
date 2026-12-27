@@ -1,9 +1,26 @@
 import React, {useEffect, useState} from "react";
 import {createRoot} from "react-dom/client";
-import {ArrowUpRight, Mail, Menu, X, Terminal, Database, Layers, Code2, Server} from "lucide-react";
+import {ArrowUpRight, Download, Mail, Menu, X, Terminal, Database, Layers, Code2, Server} from "lucide-react";
+import {attendanceDetails, experience, oasisDetails} from "./experience.js";
 import "./styles.css";
 
 const projects = [
+  [
+    "Adesa HQ - Home (Staff Management & Attendance System)",
+    "systems/adesa-home",
+    "An internal platform for employee attendance and administration. Employees clock in and out from registered devices near the office, and administrators review attendance records and reports.",
+    ["Java", "Spring Boot", "React", "PostgreSQL", "JWT", "RBAC"],
+    null,
+    attendanceDetails
+  ],
+  [
+    "The Oasis Abeokuta – Website Development",
+    "frontend/the-oasis-abeokuta",
+    "A responsive property website with a gallery, a Coming Soon section, and early access registration for prospective customers.",
+    ["Responsive design", "Form validation", "Deployment"],
+    "https://theoasisabeokuta.com/",
+    oasisDetails
+  ],
   [
     'CodexHotel Management System',
     'systems/codex-hotel',
@@ -126,6 +143,9 @@ function App(){
             <div className="socials">
               <a href="https://github.com/sammycee769" target="_blank"><Code2/> sammycee769</a>
               <a href="https://linkedin.com/in/christian-samuel-344b2129b" target="_blank"><Layers/> christian-samuel</a>
+              <a className="cv-download" href="/cv.pdf" download="Christian_Samuel_CV.pdf">
+                <Download/> Download CV
+              </a>
               <button onClick={copyEmail}><Mail/> {copied?"copied!":"email"}</button>
             </div>
           </div>
@@ -157,8 +177,8 @@ function App(){
           </div>
         </div>
         <div className="container facts">
-          <div><small>role</small><b>Software Eng. Trainee</b></div>
-          <div><small>currently</small><b>Semicolon Africa</b></div>
+          <div><small>Adesa HQ</small><b>IT Officer / Software Developer</b></div>
+          <div><small>DXESK · Remote</small><b>Software Engineer Intern</b></div>
           <div><small>stack</small><b>Java · Go · Python</b></div>
           <div><small>status</small><b className="available">● Open to work</b></div>
         </div>
@@ -171,9 +191,9 @@ function App(){
             <p>Three ways the same skill set shows up — full systems, the APIs underneath them, and the interfaces on top.</p>
           </div>
           <div className="index-grid">
-            <IndexCard icon={<Layers/>} label="systems/" title="Full-Stack Systems" text="Layered apps end to end — API, persistence, authentication and the UI on top." tags={["CodexHotel","Topstar Schools","Campus Haven"]}/>
+            <IndexCard icon={<Layers/>} label="systems/" title="Full-Stack Systems" text="Layered apps end to end — API, persistence, authentication and the UI on top." tags={["Adesa HQ Home","CodexHotel","Topstar Schools"]}/>
             <IndexCard icon={<Server/>} label="apis/" title="APIs & Real-Time" text="Concurrent request handling, sockets, JWT auth and service-oriented backend design." tags={["FoodDash","Budget API","Expense Tracker"]}/>
-            <IndexCard icon={<Code2/>} label="frontend/" title="Frontend Apps" text="Component-driven React interfaces built to be reused, maintained and connected to real APIs." tags={["Topstar UI","Campus Haven UI"]}/>
+            <IndexCard icon={<Code2/>} label="frontend/" title="Frontend Apps" text="Responsive websites and React interfaces with accessible navigation, forms, and reusable components." tags={["The Oasis Abeokuta","Campus Haven UI"]}/>
           </div>
         </div>
       </section>
@@ -182,17 +202,14 @@ function App(){
         <div className="container about-grid">
           <div>
             <div className="section-heading simple"><div><span className="kicker">// about</span><h2>ABOUT</h2><h3>me</h3></div></div>
-            <p className="about-lead">I'm Christian, a software engineer working across the stack from Lagos, Nigeria. My degree is in biochemistry, not computer science — lab work trained me to be suspicious of assumptions and careful with edge cases, and that carries straight into how I write software.</p>
+            <p className="about-lead">I'm Christian, a software engineer working across the stack from Lagos, Nigeria. My biochemistry training taught me to question assumptions and check edge cases. At Adesa HQ, I support IT operations and build internal software and client websites. At DXESK, I work remotely on Java and Spring Boot applications.</p>
             <div className="timeline-grid">
-              <Timeline title="Experience" items={[
-                ["2025 — Present","Software Eng. Trainee","Semicolon Africa"],
-                ["Apr — Aug 2025","Frontend Dev Intern","Enoverlab"],
-                ["2020 — 2025","Freelance Web Dev","Independent clients"]
-              ]}/>
+              <Timeline title="Experience" items={experience}/>
               <Timeline title="Education" items={[
-                ["2019 — 2024","B.Sc. Biochemistry","University of Nigeria, Nsukka"],
-                ["Jan — Jun 2025","Back-End Training","New Horizons, Lagos"],
-                ["Aug — Dec 2024","Front-End Certificate","New Horizons, Lagos"]
+                ["Sep 2026","Business and Management Module","Henley Business School, University of Reading, UK"],
+                ["Jan – Jun 2025","Back-End Development Training","New Horizons Computer Learning Center, Lagos"],
+                ["Aug – Dec 2024","Front-End Development Certificate","New Horizons Computer Learning Center, Lagos"],
+                ["2019 – 2024","B.Sc. Biochemistry","University of Nigeria, Nsukka"]
               ]}/>
             </div>
             <Stack/>
@@ -239,8 +256,64 @@ public class PricingService {
 }
 
 function IndexCard({icon,label,title,text,tags}){return <a href="#projects" className="index-card"><div className="card-top"><span>{label}</span>{icon}</div><div className="card-icon">{icon}</div><h3>{title}</h3><p>{text}</p><div className="tags">{tags.map(t=><span key={t}>{t}</span>)}</div><ArrowUpRight className="card-arrow"/></a>}
-function Timeline({title,items}){return <div><h4>{title}</h4><ul>{items.map(x=><li key={x[1]}><small>{x[0]}</small><b>{x[1]}</b><span>{x[2]}</span></li>)}</ul></div>}
-function Stack(){const groups=[["languages",["Java","Go","Python","JavaScript"]],["backend",["Spring Boot","FastAPI","Flask","Django","Gin"]],["frontend",["React","Tailwind CSS"]],["data",["PostgreSQL","MySQL","MongoDB","SQLite"]],["infra",["Docker","Kubernetes","Terraform","AWS"]]];return <div className="stack"><h4>Stack</h4>{groups.map(g=><div className="stack-row" key={g[0]}><small>{g[0]}</small>{g[1].map(t=><span key={t}>{t}</span>)}</div>)}</div>}
-function Project({p,i}){return <article className="project-card"><div className="project-top"><span>{p[1]}</span>{p[4]?<a href={p[4]} target="_blank"><ArrowUpRight/></a>:<em>private</em>}</div><div className="project-body"><div className="project-number">0{i+1}</div><h3>{p[0]}</h3><p>{p[2]}</p><div className="tags">{p[3].map(t=><span key={t}>{t}</span>)}</div>{p[4]&&<a className="visit" href={p[4]} target="_blank">View project <ArrowUpRight/></a>}</div></article>}
+function Details({label, items}) {
+  return <details className="details">
+    <summary>{label}</summary>
+    <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
+  </details>;
+}
+
+function Timeline({title, items}) {
+  return <div>
+    <h4>{title}</h4>
+    <ul className="timeline">
+      {items.map(([date, role, company, responsibilities]) => (
+        <li key={role}>
+          <small>{date}</small>
+          <b>{role}</b>
+          <span>{company}</span>
+          {responsibilities && <Details label="Responsibilities" items={responsibilities}/>}
+        </li>
+      ))}
+    </ul>
+  </div>;
+}
+
+function Stack() {
+  const groups = [
+    ["languages", ["Java", "Go", "Python", "JavaScript (ES6+)"]],
+    ["backend", ["Spring Boot", "FastAPI", "Flask", "Django", "Gin"]],
+    ["frontend", ["React", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]],
+    ["data", ["PostgreSQL", "MySQL", "MongoDB", "SQLite"]],
+    ["infra", ["Docker", "Kubernetes", "Terraform", "AWS"]],
+    ["tools", ["Git", "Maven", "Postman", "REST APIs", "WebSockets"]],
+    ["principles", ["OOP", "SOLID", "ACID", "Idempotent APIs", "MVC", "JWT", "Responsive design"]]
+  ];
+  return <div className="stack">
+    <h4>Stack</h4>
+    {groups.map(([name, tags]) => <div className="stack-row" key={name}>
+      <small>{name}</small>
+      {tags.map(tag => <span key={tag}>{tag}</span>)}
+    </div>)}
+  </div>;
+}
+
+function Project({p, i}) {
+  const [title, path, description, tags, url, details] = p;
+  return <article className="project-card">
+    <div className="project-top">
+      <span>{path}</span>
+      {url ? <a href={url} target="_blank" rel="noopener noreferrer" aria-label={title}><ArrowUpRight/></a> : <em>private</em>}
+    </div>
+    <div className="project-body">
+      <div className="project-number">{String(i + 1).padStart(2, "0")}</div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div className="tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+      {url && <a className="visit" href={url} target="_blank" rel="noopener noreferrer">View project <ArrowUpRight/></a>}
+      {details && <Details label="Project details" items={details}/>}
+    </div>
+  </article>;
+}
 
 createRoot(document.getElementById("root")).render(<App/>);
