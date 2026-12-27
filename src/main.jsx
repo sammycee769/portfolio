@@ -160,7 +160,7 @@ function App(){
                 <div><strong>GET</strong> /api/v1/profile <em>HTTP/1.1</em></div>
                 <div className="muted">Authorization: Bearer •••• &nbsp; Accept: application/json</div>
                 <pre>{`{
-  "name": "Christian Samuel",
+  "name": "Christian Chukwunyere Samuel",
   "role": "Software Engineer",
   "location": "Lagos, NG",
   "background": "Biochemistry -> SWE",
@@ -204,7 +204,7 @@ function App(){
         <div className="container about-grid">
           <div>
             <div className="section-heading simple"><div><span className="kicker">// about</span><h2>ABOUT</h2><h3>me</h3></div></div>
-            <p className="about-lead">I'm Christian, a software engineer working across the stack from Lagos, Nigeria. My biochemistry training taught me to question assumptions and check edge cases. At Adesa HQ, I support IT operations and build internal software and client websites. At DXESK, I work remotely on Java and Spring Boot applications.</p>
+            <p className="about-lead">I'm Christian Chukwunyere Samuel, a software engineer working across the stack from Lagos, Nigeria. My biochemistry training taught me to question assumptions and check edge cases. At Adesa HQ, I support IT operations and build internal software and client websites. At DXESK, I work remotely on Java and Spring Boot applications.</p>
             <div className="timeline-grid">
               <Timeline title="Experience" items={experience}/>
               <Timeline title="Education" items={[
