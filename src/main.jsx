@@ -4,6 +4,8 @@ import {ArrowUpRight, Download, Mail, Menu, X, Terminal, Database, Layers, Code2
 import {attendanceDetails, experience, oasisDetails} from "./experience.js";
 import "./styles.css";
 
+const contactEmail = "samuelchristian769@gmail.com";
+
 const projects = [
   [
     "Adesa HQ - Home (Staff Management & Attendance System)",
@@ -110,7 +112,7 @@ function App(){
   const [copied,setCopied] = useState(false);
 
   const copyEmail = async()=>{
-    await navigator.clipboard?.writeText("christiansamueldev@gmail.com");
+    await navigator.clipboard?.writeText(contactEmail);
     setCopied(true); setTimeout(()=>setCopied(false),1600);
   };
 
@@ -120,7 +122,7 @@ function App(){
       <nav className="desktop-nav">
         {nav.map(([id,label])=><a key={id} className={active===id?"active":""} href={"#"+id}>{label}</a>)}
       </nav>
-      <a className="nav-cta" href="mailto:christiansamueldev@gmail.com">say_hi()</a>
+      <a className="nav-cta" href={`mailto:${contactEmail}`}>say_hi()</a>
       <button className="menu" onClick={()=>setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen?<X/>:<Menu/>}</button>
     </header>
 
@@ -246,7 +248,7 @@ public class PricingService {
             <span className="kicker">// contact.sh</span>
             <h2>LET'S SHIP<br/><i>something</i></h2>
             <p>Open to backend-focused and full-stack roles. If there's a system to build, I'd like to hear about it.</p>
-            <a className="email-button" href="mailto:christiansamueldev@gmail.com"><Mail/> christiansamueldev@gmail.com</a>
+            <a className="email-button" href={`mailto:${contactEmail}`}><Mail/> {contactEmail}</a>
           </div>
           <div className="footer-bottom"><span>© 2026 Christian Samuel — Lagos, Nigeria</span><div><a href="https://github.com/sammycee769">github</a><a href="https://linkedin.com/in/christian-samuel-344b2129b">linkedin</a><a href="tel:+2347050592058">+234 705 059 2058</a></div><span>// EOF</span></div>
         </div>
